@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض سعر خدمات التسويق الرقمي - وكالة شِراع</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --turquoise: #40E0D0;
+            --sea-blue: #006994;
+            --dark-bg: #040d14;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #061b2b 50%, #0a2e3d 100%);
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Moving & Glowing Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            z-index: 1000;
+            cursor: pointer;
+            animation: float-and-glow 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--turquoise));
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        @keyframes float-and-glow {
+            0%, 100% { transform: translateY(0) rotate(0deg); filter: drop-shadow(0 0 5px var(--turquoise)); }
+            50% { transform: translateY(-15px) rotate(5deg); filter: drop-shadow(0 0 20px var(--sea-blue)); }
+        }
+
+        /* Animated Square Logo */
+        .logo-square {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(64, 224, 208, 0.4);
+            animation: pulse-border 3s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { transform: scale(1); border: 3px solid transparent; }
+            50% { transform: scale(1.05); border: 3px solid var(--turquoise); }
+            100% { transform: scale(1); border: 3px solid transparent; }
+        }
+
+        /* Sections Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--turquoise);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .price-tag {
+            background: linear-gradient(90deg, var(--turquoise), var(--sea-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--turquoise); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Watermark -->
+    <a href="https://shera3agency.com/" target="_blank" class="watermark" title="Visit Shera3 Agency">
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-full h-full">
+    </a>
+
+    <!-- Header Section -->
+    <header class="min-h-screen flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-turquoise rounded-full filter blur-[120px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900 rounded-full filter blur-[120px] animate-pulse"></div>
+        </div>
+
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="logo-square mb-10">
+        
+        <h2 class="text-turquoise text-2xl font-semibold tracking-widest mb-4">شركة شِراع للتسويق الإلكتروني</h2>
+        <h1 class="text-5xl md:text-7xl font-black mb-8 leading-tight">
+            عرض سعر خدمات <br><span class="text-turquoise">التسويق الرقمي</span>
+        </h1>
+        
+        <p class="text-slate-300 text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed px-4">
+            تحية طيبة وبعد، يسعدنا أن نقدم لكم استراتيجيات تسويقية متكاملة تهدف إلى جذب العملاء وتحقيق نمو حقيقي في المبيعات عبر باقة "تيار" المصممة خصيصاً للنتائج الملموسة.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-6">
+            <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" class="bg-turquoise text-dark-bg font-bold px-10 py-5 rounded-full hover:bg-white transition-all transform hover:scale-110 shadow-xl shadow-turquoise/20">
+                استكشاف الباقة
+            </button>
+            <a href="https://api.whatsapp.com/send/?phone=966552809979&text&type=phone_number&app_absent=0" target="_blank" class="bg-green-600 text-white font-bold px-10 py-5 rounded-full hover:bg-green-500 transition-all flex items-center gap-3 shadow-xl">
+                <span>تواصل معنا الآن</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 space-y-24 pb-32">
+
+        <!-- Intro Section -->
+        <section class="reveal text-center space-y-6">
+            <div class="inline-block px-6 py-2 bg-turquoise/10 border border-turquoise/30 rounded-full text-turquoise font-bold text-sm mb-4">
+                باقة تيار المميزة
+            </div>
+            <h2 class="text-4xl font-black">الخدمات المشمولة في الباقة</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">حلول تسويقية تغطي كافة جوانب حضوركم الرقمي لضمان أقصى استفادة من ميزانيتكم.</p>
+        </section>
+
+        <!-- Service 1: SEO -->
+        <section id="services" class="reveal glass-card p-10 md:p-14 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl font-black pointer-events-none">01</div>
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="flex-1 space-y-6">
+                    <h3 class="text-3xl font-black text-turquoise flex items-center gap-4">
+                        <span class="p-3 bg-turquoise/20 rounded-2xl">🔍</span>
+                        تحسين محركات البحث (SEO)
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        تهدف هذه الخدمة إلى رفع ترتيب موقعكم في نتائج البحث على Google وزيادة الزيارات العضوية المستهدفة من خلال:
+                    </p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> تحليل الموقع بالكامل (SEO Audit)</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> تحليل المنافسين في السوق</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> اختيار الكلمات المفتاحية المناسبة</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> تحسين الصفحات الداخلية (On Page)</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> تحسين العناوين والوصف</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> تحسين سرعة الموقع وتجربة المستخدم</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> بناء روابط خارجية (Backlinks)</li>
+                        <li class="flex items-center gap-2"><span class="text-turquoise">✔</span> إعداد تقارير أداء شهرية</li>
+                    </ul>
+                    <div class="p-4 bg-turquoise/5 border-r-4 border-turquoise rounded text-sm italic">
+                        <span class="font-bold">الهدف:</span> جذب عملاء يبحثون بالفعل عن خدماتكم وتحويلهم لمشترين.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 2: Social Media -->
+        <section class="reveal glass-card p-10 md:p-14 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl font-black pointer-events-none">02</div>
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="flex-1 space-y-6">
+                    <h3 class="text-3xl font-black text-blue-400 flex items-center gap-4">
+                        <span class="p-3 bg-blue-400/20 rounded-2xl">📱</span>
+                        إدارة حسابات السوشيال ميديا
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        إدارة احترافية لحسابات التواصل الاجتماعي لزيادة التفاعل وبناء هوية رقمية قوية:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <ul class="space-y-4 text-sm text-slate-400">
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> إعداد خطة محتوى شهرية</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> تصميم ونشر 15 منشور احترافي</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> كتابة محتوى تسويقي جذاب</li>
+                        </ul>
+                        <ul class="space-y-4 text-sm text-slate-400">
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> تصميم 15 قصة (Stories)</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> إنشاء Reels / فيديوهات قصيرة</li>
+                            <li class="flex items-center gap-2"><span class="text-blue-400">●</span> الرد على التعليقات والاستفسارات</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-blue-400/5 border-r-4 border-blue-400 rounded text-sm italic">
+                        <span class="font-bold">الهدف:</span> زيادة الوعي بالعلامة التجارية وتحويل المتابعين إلى عملاء.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 3: Ads -->
+        <section class="reveal glass-card p-10 md:p-14 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl font-black pointer-events-none">03</div>
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="flex-1 space-y-6">
+                    <h3 class="text-3xl font-black text-purple-400 flex items-center gap-4">
+                        <span class="p-3 bg-purple-400/20 rounded-2xl">🚀</span>
+                        إدارة الحملات الإعلانية الممولة
+                    </h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        نضمن لكم أفضل عائد على الاستثمار (ROI) من خلال استراتيجيات استهداف دقيقة:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-center">
+                            <div class="font-bold text-white">Google Ads</div>
+                            <div class="text-[10px] text-slate-500">للباحثين عن الخدمات</div>
+                        </div>
+                        <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-center">
+                            <div class="font-bold text-white">Meta Ads</div>
+                            <div class="text-[10px] text-slate-500">Facebook & Instagram</div>
+                        </div>
+                        <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 text-center">
+                            <div class="font-bold text-white">TikTok Ads</div>
+                            <div class="text-[10px] text-slate-500">عند الحاجة للانتشار</div>
+                        </div>
+                    </div>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-400">
+                        <li>• دراسة السوق والجمهور المستهدف</li>
+                        <li>• تصميم الإعلانات الإبداعية</li>
+                        <li>• إعادة استهداف العملاء (Retargeting)</li>
+                        <li>• تحسين الحملات بشكل مستمر</li>
+                    </ul>
+                    <div class="p-4 bg-orange-900/20 border border-orange-500/50 rounded-xl text-xs text-orange-200">
+                        <strong>ملاحظة:</strong> ميزانية الإعلانات يتم دفعها من قبل العميل مباشرة للمنصة الإعلانية.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="reveal space-y-12">
+            <div class="text-center">
+                <h2 class="text-4xl font-black mb-4">الاستثمار المطلوب</h2>
+                <p class="text-slate-400">اخترنا لكم أفضل الأسعار لضمان شراكة طويلة الأمد.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Main Price -->
+                <div class="glass-card p-10 text-center border-2 border-slate-800 relative">
+                    <div class="text-slate-500 line-through text-xl mb-2">6000 ريال سعودي</div>
+                    <div class="text-5xl font-black price-tag mb-4">4000 ريال</div>
+                    <div class="text-turquoise font-bold text-sm mb-6">السعر الشهري بعد الخصم</div>
+                    <p class="text-xs text-slate-400">باقة تيار المتكاملة (SEO + سوشيال ميديا + إعلانات)</p>
+                </div>
+
+                <!-- Special Offer -->
+                <div class="glass-card p-10 text-center border-2 border-turquoise shadow-[0_0_30px_rgba(64,224,208,0.1)] relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-turquoise text-dark-bg px-4 py-1 rounded-full text-xs font-bold uppercase">عرض خاص لفترة محدودة</div>
+                    <div class="text-slate-400 text-sm mb-2">عند الاشتراك لمدة شهرين تحصل على</div>
+                    <div class="text-4xl font-black text-white mb-4">شهر إضافي مجاناً</div>
+                    <div class="text-3xl font-black text-turquoise mb-4">8000 ريال فقط</div>
+                    <div class="text-xs text-slate-500">لـ 3 أشهر من الخدمة (بدلاً من 18,000 ريال)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Shera3? -->
+        <section class="reveal glass-card p-10 md:p-14 bg-gradient-to-br from-slate-900 to-sea-blue/20">
+            <h3 class="text-2xl font-bold mb-8 text-center">لماذا تختار شركة شِراع؟</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">👥</div>
+                    <div>
+                        <h4 class="font-bold text-turquoise">فريق متخصص</h4>
+                        <p class="text-xs text-slate-400">خبراء في كافة مجالات التسويق الرقمي.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">🇸🇦</div>
+                    <div>
+                        <h4 class="font-bold text-turquoise">خبرة بالسوق السعودي</h4>
+                        <p class="text-xs text-slate-400">فهم عميق لتوجهات الجمهور المحلي.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">📊</div>
+                    <div>
+                        <h4 class="font-bold text-turquoise">تقارير شفافة</h4>
+                        <p class="text-xs text-slate-400">تحليل واضح لكل ريال يتم إنفاقه.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-2xl">🎯</div>
+                    <div>
+                        <h4 class="font-bold text-turquoise">نتائج مبنية على البيانات</h4>
+                        <p class="text-xs text-slate-400">استراتيجياتنا تعتمد على الأرقام لا التوقعات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="reveal text-center space-y-8">
+            <h2 class="text-3xl font-black">هل أنت مستعد لبدء الرحلة؟</h2>
+            <p class="text-slate-400 max-w-xl mx-auto">فريقنا جاهز لمناقشة تفاصيل مشروعكم والبدء في تحقيق النتائج فوراً.</p>
+            <a href="https://api.whatsapp.com/send/?phone=966552809979&text&type=phone_number&app_absent=0" target="_blank" class="inline-flex items-center gap-4 bg-turquoise text-dark-bg font-black px-12 py-6 rounded-full hover:scale-105 transition-all shadow-2xl">
+                <span>ابدأ الآن عبر واتساب</span>
+                <span class="text-2xl">💬</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/60 py-20 px-6 text-center border-t border-slate-800">
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="logo-square mx-auto mb-8 w-24 h-24">
+        <h3 class="text-2xl font-black mb-4">شركة شِراع للتسويق الإلكتروني</h3>
+        <p class="text-slate-500 text-sm mb-12 italic max-w-md mx-auto">شريككم الاستراتيجي للنمو الرقمي المستدام.</p>
+        
+        <div class="flex justify-center gap-8 mb-12">
+            <a href="https://shera3agency.com/" class="text-slate-400 hover:text-turquoise transition-colors text-sm">الموقع الإلكتروني</a>
+            <a href="#" class="text-slate-400 hover:text-turquoise transition-colors text-sm">لينكد إن</a>
+            <a href="#" class="text-slate-400 hover:text-turquoise transition-colors text-sm">إنستجرام</a>
+        </div>
+
+        <div class="pt-8 border-t border-slate-800/50">
+            <p class="text-slate-600 text-xs">جميع الحقوق محفوظة لدى **shera3 agency** &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
